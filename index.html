@@ -212,7 +212,7 @@ function show(n){
    <div class="body"><p class="txt">${d.text}</p><div class="offer"><b>${d.offer}</b><small>${d.cond}</small></div>${d.gift?`<div class="gift"><div class="gh">🎁 ${d.gift.title}</div><ul>${d.gift.items.map(i=>`<li>${i}</li>`).join('')}</ul>${d.gift.pick?`<div class="pk">${d.gift.pick}</div>`:''}${d.gift.badge?`<span class="gb">${d.gift.badge}</span>`:''}</div>`:''}${act}
    ${d.note?`<div class="assume">${d.note}</div>`:''}</div>`;
   document.getElementById('modal').classList.add('on');
-  if(EMB){const cd=document.getElementById('card');cd.style.marginTop=Math.max(0,lastY-80)+'px';setTimeout(()=>{postH();const r=cd.getBoundingClientRect();parent.postMessage({type:'sl-advent-card',top:r.top+scrollY,bottom:r.bottom+scrollY},'*')},60)}
+  if(EMB){const cd=document.getElementById('card');cd.style.marginTop=Math.max(0,lastY-80)+'px';setTimeout(()=>{postH();const r=cd.getBoundingClientRect();parent.postMessage({type:'sl-advent-card',top:r.top+scrollY-100,bottom:r.bottom+scrollY},'*')},60)}
 }
 function closeM(){document.getElementById('modal').classList.remove('on');if(EMB)setTimeout(postH,50)}
 document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
