@@ -1,5 +1,11 @@
 <!DOCTYPE html>
 <html lang="hu"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#E5097F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Szépséglabor adventi kalendárium 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,6 +226,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 function copyCode(c,b){try{navigator.clipboard.writeText(c).then(()=>{b.textContent='Másolva ✓'},()=>{b.textContent=c})}catch(e){b.textContent=c}}
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;if(EMB)t.style.top=Math.max(10,lastY-50)+'px';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 // bolti tablet: visszacsukás, tétlenségi időzítő, napváltás éjfélkor
 let KIOSK_OPEN=0,idleT,curDay=today();
 function reclose(){const n=KIOSK_OPEN;KIOSK_OPEN=0;document.getElementById('modal').classList.remove('on');
